@@ -102,7 +102,7 @@
                     <execution>
                         <?m2e execute onConfiguration?>
                         <id>jte-precompile</id>
-                        <phase>process-resources</phase>
+                        <phase>compile</phase>
                         <goals>
                             <goal>precompile</goal>
                         </goals>
