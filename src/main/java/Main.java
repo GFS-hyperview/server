@@ -6,5 +6,5 @@ import org.example.UIState;
 
 public void main() {
     Javalin server = Javalin.create(JavalinConfigurator::configureJavalin);
-    server.start(5000);
+    server.start(5050);
 }
