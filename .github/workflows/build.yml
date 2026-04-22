@@ -10,6 +10,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    - name: Notify API via POST
+      run: |
+        curl -X POST "${{ vars.API_URL }}/api/status/compiling" \
+        -H "Content-Type: application/json"
+        
     - name: Checkout Code
       uses: actions/checkout@v4
 
@@ -32,6 +37,6 @@ jobs:
 
     - name: Notify API via POST
       run: |
-        curl -X POST "${{ vars.API_URL }}" \
+        curl -X POST "${{ vars.API_URL }}/api/deploy-artifact" \
         -H "Content-Type: application/json" \
         -d "{\"artifactId\": \"${{ steps.upload-artifact.outputs.artifact-id }}\"}"
