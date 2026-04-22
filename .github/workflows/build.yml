@@ -32,6 +32,6 @@ jobs:
 
     - name: Notify API via POST
       run: |
-        curl -X POST "${{ secrets.API_URL }}" \
+        curl -X POST "${{ vars.API_URL }}" \
         -H "Content-Type: application/json" \
         -d "{\"artifactId\": \"${{ steps.upload-artifact.outputs.artifact-id }}\"}"
