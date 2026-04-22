@@ -1,0 +1,37 @@
+name: Java Build and Notify
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch: # Ermöglicht den manuellen Start
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Set up JDK 25
+      uses: actions/setup-java@v4
+      with:
+        java-version: '25'
+        distribution: 'temurin' # Oder 'oracle' / 'zulu'
+        cache: 'maven'
+
+    - name: Build with Maven
+      run: mvn -B package --file pom.xml
+
+    - name: Upload Artifact
+      id: upload-artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: java-app-artifact
+        path: target/*.jar # Passt den Pfad an, falls deine JAR woanders liegt
+
+    - name: Notify API via POST
+      run: |
+        curl -X POST "${{ secrets.API_URL }}" \
+        -H "Content-Type: application/json" \
+        -d "{\"artifactId\": \"${{ steps.upload-artifact.outputs.artifact-id }}\"}"
