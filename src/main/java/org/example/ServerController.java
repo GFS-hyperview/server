@@ -2,6 +2,8 @@ package org.example;
 
 import io.javalin.http.Context;
 
+import static java.lang.IO.println;
+
 public class ServerController {
     Model model = new Model();
     ServerView handler = new ServerView();
@@ -10,5 +12,26 @@ public class ServerController {
     void addToDo(Context ctx) {
         model.add(ctx.formParam("text_of_new_todo"));
         showApp(ctx);
+    }
+    void deleteToDo(Context ctx) {
+        int id = Integer.parseInt(ctx.pathParam("id"));
+        model.delete(id);
+        showApp(ctx);
+    }
+    void toggleStatus(Context ctx) {
+        int id = Integer.parseInt(ctx.pathParam("id"));
+        model.toggle(id);
+        showApp(ctx);
+    }
+    void clearCompletedToDos(Context ctx) {
+        model.removeFinishedToDoItems();
+        showApp(ctx);
+    }
+    void setFilter(Context ctx) {
+        model.setFilter(ctx.pathParam("filter"));
+    }
+    void showEditForm(Context ctx) {
+        int id = Integer.parseInt(ctx.pathParam("id"));
+        handler.showToDo(ctx, model.getToDoItem(id), true);
     }
 }

@@ -3,6 +3,8 @@ package org.example;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.lang.IO.println;
+
 public class Model {
     private ArrayList<ToDo> toDos;
     private String selectedFilter = "All";

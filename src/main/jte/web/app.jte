@@ -21,9 +21,9 @@
             @if (state.selectedFilter().equals(filter))
                 <li><a class="selected"> ${filter}</a></li>
             @else
-                <li><a class=""> ${filter}</a></li>
+                <li><a class="" hx-post="${"todos/setFilter/" + filter}" hx-target="#todoapp"> ${filter}</a></li>
             @endif
         @endfor
     </ul>
-    <button class="clear-completed">Clear completed</button>
+    <button class="clear-completed" hx-post="/todos/clearCompletedToDos" hx-target="#todoapp">Clear completed</button>
 </footer>

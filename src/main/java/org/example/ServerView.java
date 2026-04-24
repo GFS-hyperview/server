@@ -9,7 +9,11 @@ public class ServerView {
         ctx.result(string);
     }
     void showApp(Context ctx, UIState state) {
-        String string = renderer.renderAppToString(state, false);
+        boolean partial = ctx.header("HX-Request") != null;
+        String string = renderer.renderAppToString(state, partial);
         setContentTypeAndSend(ctx, string);
+    }
+    void showToDo(Context ctx, ToDo todo, Boolean editing) {
+        setContentTypeAndSend(ctx, renderer.renderToDoToString(todo, editing));
     }
 }

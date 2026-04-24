@@ -22,7 +22,7 @@ public class TemplateRenderer {
             System.out.println("[INFO] JTE: Nutze ResourceCodeResolver (Production)");
         } else {
             this.htmlTemplateEngine = TemplateEngine.create(
-                new DirectoryCodeResolver(Path.of("src/main/resources/jte/web")), 
+                new DirectoryCodeResolver(Path.of("src/main/jte/web")),
                 ContentType.Html
             );
             System.out.println("[INFO] JTE: Nutze DirectoryCodeResolver (Development)");
