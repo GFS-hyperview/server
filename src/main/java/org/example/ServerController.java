@@ -28,7 +28,9 @@ public class ServerController {
         showApp(ctx);
     }
     void setFilter(Context ctx) {
-        model.setFilter(ctx.pathParam("filter"));
+        String filter = ctx.pathParam("filter");
+        model.setFilter(filter);
+        showApp(ctx);
     }
     void showEditForm(Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));

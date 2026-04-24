@@ -21,7 +21,7 @@
             @if (state.selectedFilter().equals(filter))
                 <li><a class="selected"> ${filter}</a></li>
             @else
-                <li><a class="" hx-post="${"todos/setFilter/" + filter}" hx-target="#todoapp"> ${filter}</a></li>
+                <li><a class="" hx-post="${"/todos/setFilter/" + filter}" hx-target="#todoapp"> ${filter}</a></li>
             @endif
         @endfor
     </ul>
