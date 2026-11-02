@@ -1,10 +1,17 @@
 import io.javalin.Javalin;
 import org.example.JavalinConfigurator;
-import org.example.TemplateRenderer;
-import org.example.ToDo;
-import org.example.UIState;
+import org.example.ClientRepresentation;
 
-public void main() {
-    Javalin server = Javalin.create(JavalinConfigurator::configureJavalin);
-    server.start(5050);
+public class Main {
+    public static Javalin createServer() {
+        return Javalin.create(config -> {
+            config.routes.before(ctx -> ctx.attribute(ClientRepresentation.CONTEXT_KEY,
+                    ClientRepresentation.fromAccept(ctx.header("Accept"))));
+            JavalinConfigurator.configureJavalin(config);
+        });
+    }
+
+    public static void main(String[] args) {
+        createServer().start(5050);
+    }
 }

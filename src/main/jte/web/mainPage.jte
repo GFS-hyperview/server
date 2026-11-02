@@ -11,7 +11,7 @@
 </head>
 <body>
 <section class="todoapp" id="todoapp">
-    @template.app(state = state)
+    @template.web.app(state = state)
 </section>
 </body>
 </html>

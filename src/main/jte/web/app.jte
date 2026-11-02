@@ -10,7 +10,7 @@
 <main>
     <ul class="todo-list">
         @for (org.example.ToDo todo : state.selectedToDos())
-            @template.toDo(toDo = todo)
+            @template.web.toDo(toDo = todo)
         @endfor
     </ul>
 </main>

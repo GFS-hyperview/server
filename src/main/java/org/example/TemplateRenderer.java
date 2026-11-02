@@ -1,6 +1,8 @@
 package org.example;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Map;
 
 import gg.jte.ContentType;
 import gg.jte.TemplateEngine;
@@ -9,20 +11,26 @@ import gg.jte.resolve.DirectoryCodeResolver;
 import gg.jte.resolve.ResourceCodeResolver;
 
 public class TemplateRenderer {
-    private TemplateEngine htmlTemplateEngine;
+    private final TemplateEngine templateEngine;
 
     public TemplateRenderer() {
-        boolean isProduction = "production".equalsIgnoreCase(System.getenv("APP_ENV"));
+        this(Path.of("src", "main", "jte"),
+                "production".equalsIgnoreCase(System.getenv("APP_ENV")));
+    }
 
-        if (isProduction) {
-            this.htmlTemplateEngine = TemplateEngine.create(
-                new ResourceCodeResolver("jte/web"), 
+    TemplateRenderer(Path sourceDirectory, boolean isProduction) {
+        // A packaged JAR can start from target/ or any directory without APP_ENV.
+        boolean useSourceTemplates = !isProduction && Files.isDirectory(sourceDirectory);
+
+        if (!useSourceTemplates) {
+            this.templateEngine = TemplateEngine.create(
+                new ResourceCodeResolver("jte"),
                 ContentType.Html
             );
-            System.out.println("[INFO] JTE: Nutze ResourceCodeResolver (Production)");
+            System.out.println("[INFO] JTE: Nutze ResourceCodeResolver (Classpath)");
         } else {
-            this.htmlTemplateEngine = TemplateEngine.create(
-                new DirectoryCodeResolver(Path.of("src/main/jte/web")),
+            this.templateEngine = TemplateEngine.create(
+                new DirectoryCodeResolver(sourceDirectory),
                 ContentType.Html
             );
             System.out.println("[INFO] JTE: Nutze DirectoryCodeResolver (Development)");
@@ -30,15 +38,26 @@ public class TemplateRenderer {
     }
     private <T>  String renderToString(T content, String template) {
         StringOutput res = new StringOutput();
-        htmlTemplateEngine.render(template, content, res);
+        templateEngine.render(template, content, res);
         return res.toString();
     }
     public String renderAppToString(UIState state, Boolean partial) {
-        if (partial) { return renderToString(state, "app.jte"); }
-        return renderToString(state, "mainPage.jte");
+        return renderAppToString(state, partial, ClientRepresentation.WEB);
     }
     public String renderToDoToString(ToDo todo, Boolean editing) {
-        if (editing) { return renderToString(todo, "editingForm.jte"); }
-        return renderToString(todo, "toDo.jte");
+        return renderToDoToString(todo, editing, ClientRepresentation.WEB);
+    }
+    public String renderAppToString(UIState state, boolean partial, ClientRepresentation representation) {
+        String folder = representation.isHyperview() ? "app/" : "web/";
+        return renderToString(state, folder + (partial ? "app.jte" : "mainPage.jte"));
+    }
+    public String renderToDoToString(ToDo todo, boolean editing, ClientRepresentation representation) {
+        if (representation == ClientRepresentation.HYPERVIEW) {
+            StringOutput result = new StringOutput();
+            templateEngine.render("app/detailPage.jte", Map.of("todo", todo, "editing", editing), result);
+            return result.toString();
+        }
+        String folder = representation.isHyperview() ? "app/" : "web/";
+        return renderToString(todo, folder + (editing ? "editingForm.jte" : "toDo.jte"));
     }
 }
