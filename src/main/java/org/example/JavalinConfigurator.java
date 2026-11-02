@@ -6,6 +6,7 @@ public class JavalinConfigurator {
     public static void configureJavalin(JavalinConfig config) {
         ServerController controller = new ServerController();
         config.staticFiles.enableWebjars();
+        config.routes.get("/", ctx -> ctx.redirect("/todos"));
         config.routes.get("/todos", controller::showApp);
         config.routes.post("/todos/new", controller::addToDo);
         config.routes.post("/todos/{id}/delete", controller::deleteToDo);

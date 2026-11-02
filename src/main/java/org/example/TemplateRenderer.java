@@ -1,6 +1,7 @@
 package org.example;
 
 import java.nio.file.Path;
+import java.util.Map;
 
 import gg.jte.ContentType;
 import gg.jte.TemplateEngine;
@@ -40,11 +41,16 @@ public class TemplateRenderer {
         return renderToDoToString(todo, editing, ClientRepresentation.WEB);
     }
     public String renderAppToString(UIState state, boolean partial, ClientRepresentation representation) {
-        String folder = representation == ClientRepresentation.HYPERVIEW ? "app/" : "web/";
+        String folder = representation.isHyperview() ? "app/" : "web/";
         return renderToString(state, folder + (partial ? "app.jte" : "mainPage.jte"));
     }
     public String renderToDoToString(ToDo todo, boolean editing, ClientRepresentation representation) {
-        String folder = representation == ClientRepresentation.HYPERVIEW ? "app/" : "web/";
+        if (representation == ClientRepresentation.HYPERVIEW) {
+            StringOutput result = new StringOutput();
+            templateEngine.render("app/detailPage.jte", Map.of("todo", todo, "editing", editing), result);
+            return result.toString();
+        }
+        String folder = representation.isHyperview() ? "app/" : "web/";
         return renderToString(todo, folder + (editing ? "editingForm.jte" : "toDo.jte"));
     }
 }

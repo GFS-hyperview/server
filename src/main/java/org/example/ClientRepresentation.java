@@ -2,7 +2,8 @@ package org.example;
 
 public enum ClientRepresentation {
     WEB("text/html"),
-    HYPERVIEW("application/vnd.hyperview+xml");
+    HYPERVIEW("application/vnd.hyperview+xml"),
+    HYPERVIEW_FRAGMENT("application/vnd.hyperview_fragment+xml");
 
     public static final String CONTEXT_KEY = "clientRepresentation";
     private final String mediaType;
@@ -15,13 +16,22 @@ public enum ClientRepresentation {
         return mediaType;
     }
 
+    public boolean isHyperview() {
+        return this != WEB;
+    }
+
     public static ClientRepresentation fromAccept(String accept) {
         if (accept == null || accept.isBlank()) {
             return WEB;
         }
         // Wildcards alone are also sent by browsers and must not select the app.
         double hyperviewQuality = quality(accept, HYPERVIEW.mediaType, false);
-        return hyperviewQuality > 0 && hyperviewQuality >= quality(accept, WEB.mediaType, true)
+        double fragmentQuality = quality(accept, HYPERVIEW_FRAGMENT.mediaType, false);
+        double webQuality = quality(accept, WEB.mediaType, true);
+        if (fragmentQuality > 0 && fragmentQuality >= hyperviewQuality && fragmentQuality >= webQuality) {
+            return HYPERVIEW_FRAGMENT;
+        }
+        return hyperviewQuality > 0 && hyperviewQuality >= webQuality
                 ? HYPERVIEW : WEB;
     }
 
@@ -29,7 +39,7 @@ public enum ClientRepresentation {
         int bestSpecificity = -1;
         double bestQuality = 0;
         for (String range : accept.split(",")) {
-            String[] parts = range.trim().split(";");
+            String[] parts = range.trim().split(";", -1);
             String type = parts[0].trim();
             int specificity;
             if (mediaType.equalsIgnoreCase(type)) {

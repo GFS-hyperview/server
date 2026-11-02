@@ -18,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class HyperviewServerTest {
     private static final String HXML = "application/vnd.hyperview+xml";
+    private static final String FRAGMENT = "application/vnd.hyperview_fragment+xml";
     private static final String NAMESPACE = "https://hyperview.org/hyperview";
     private final HttpClient client = HttpClient.newHttpClient();
     private Javalin server;
@@ -50,7 +51,7 @@ class HyperviewServerTest {
 
     @Test
     void servesHyperviewDocumentAndAllTodoActionsAsXmlFragments() throws Exception {
-        var initial = get("/todos", HXML);
+        var initial = get("/todos", "application/xml, " + HXML);
         assertEquals("doc", xml(initial, "doc").getDocumentElement().getLocalName());
         assertTrue(initial.body().contains("id=\"todoapp\""));
         assertTrue(initial.body().contains("<styles>"));
@@ -62,10 +63,10 @@ class HyperviewServerTest {
         assertTrue(added.body().contains("1 item left"));
         assertEquals("todoapp", xml(added, "view").getDocumentElement().getAttribute("id"));
 
-        var editing = xml(get("/todos/1/edit", HXML), "form");
+        var editing = xml(get("/todos/1/edit", "application/xml, " + FRAGMENT), "form");
         assertEquals(text, editing.getElementsByTagNameNS(NAMESPACE, "text-field")
                 .item(0).getAttributes().getNamedItem("value").getNodeValue());
-        assertEquals("todo1", xml(get("/todos/1", HXML), "view")
+        assertEquals("todo1", xml(get("/todos/1", "application/xml, " + FRAGMENT), "view")
                 .getDocumentElement().getAttribute("id"));
 
         String updated = "Updated <todo> & café";
@@ -93,10 +94,29 @@ class HyperviewServerTest {
                 + "Content-Disposition: form-data; name=\"text_of_new_todo\"\r\n\r\n"
                 + "Multipart task\r\n--hyperview-test--\r\n";
         var response = send(HttpRequest.newBuilder(uri("/todos/new"))
-                .header("Accept", HXML)
+                .header("Accept", "application/xml, " + FRAGMENT)
                 .header("Content-Type", "multipart/form-data; boundary=hyperview-test")
                 .POST(HttpRequest.BodyPublishers.ofString(body)).build());
         assertTrue(xml(response, "view").getDocumentElement().getTextContent().contains("Multipart task"));
+    }
+
+    @Test
+    void distinguishesDocumentsAndFragmentsByAcceptRatherThanHttpMethod() throws Exception {
+        xml(get("/todos", "application/xml, " + FRAGMENT), "view");
+        var navigationPost = send(HttpRequest.newBuilder(uri("/todos/new"))
+                .header("Accept", "application/xml, " + HXML)
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .POST(HttpRequest.BodyPublishers.ofString("text_of_new_todo=Task")).build());
+        xml(navigationPost, "doc");
+        xml(get("/todos/1/edit", "application/xml, " + HXML), "doc");
+        xml(get("/todos/1", "application/xml, " + HXML), "doc");
+    }
+
+    @Test
+    void redirectsTheServerRootToTheAppEntryPoint() throws Exception {
+        var response = get("/", "application/xml, " + HXML);
+        assertEquals(302, response.statusCode());
+        assertEquals("/todos", response.headers().firstValue("Location").orElseThrow());
     }
 
     private URI uri(String path) {
@@ -113,7 +133,7 @@ class HyperviewServerTest {
 
     private HttpResponse<String> post(String path, String name, String value) throws Exception {
         String body = name == null ? "" : name + "=" + URLEncoder.encode(value, StandardCharsets.UTF_8);
-        return send(HttpRequest.newBuilder(uri(path)).header("Accept", HXML)
+        return send(HttpRequest.newBuilder(uri(path)).header("Accept", "application/xml, " + FRAGMENT)
                 .header("Content-Type", "application/x-www-form-urlencoded")
                 .POST(HttpRequest.BodyPublishers.ofString(body)).build());
     }
@@ -124,7 +144,8 @@ class HyperviewServerTest {
 
     private Document xml(HttpResponse<String> response, String root) throws Exception {
         assertEquals(200, response.statusCode(), response.body());
-        assertTrue(response.headers().firstValue("Content-Type").orElseThrow().startsWith(HXML));
+        assertTrue(response.headers().firstValue("Content-Type").orElseThrow()
+                .startsWith(root.equals("doc") ? HXML : FRAGMENT));
         assertEquals("Accept, HX-Request", response.headers().firstValue("Vary").orElseThrow());
         var factory = DocumentBuilderFactory.newInstance();
         factory.setNamespaceAware(true);

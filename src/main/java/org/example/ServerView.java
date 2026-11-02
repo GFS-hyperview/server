@@ -16,8 +16,9 @@ public class ServerView {
     }
     void showApp(Context ctx, UIState state) {
         ClientRepresentation selected = representation(ctx);
-        boolean partial = selected == ClientRepresentation.HYPERVIEW
-                ? !"GET".equals(ctx.req().getMethod())
+        // Hyperview chooses documents versus fragments through Accept, even for GET/POST.
+        boolean partial = selected.isHyperview()
+                ? selected == ClientRepresentation.HYPERVIEW_FRAGMENT
                 : ctx.header("HX-Request") != null;
         String string = renderer.renderAppToString(state, partial, selected);
         setContentTypeAndSend(ctx, string);
