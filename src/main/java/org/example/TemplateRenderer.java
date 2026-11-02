@@ -1,5 +1,6 @@
 package org.example;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
 
@@ -13,17 +14,23 @@ public class TemplateRenderer {
     private final TemplateEngine templateEngine;
 
     public TemplateRenderer() {
-        boolean isProduction = "production".equalsIgnoreCase(System.getenv("APP_ENV"));
+        this(Path.of("src", "main", "jte"),
+                "production".equalsIgnoreCase(System.getenv("APP_ENV")));
+    }
 
-        if (isProduction) {
+    TemplateRenderer(Path sourceDirectory, boolean isProduction) {
+        // A packaged JAR can start from target/ or any directory without APP_ENV.
+        boolean useSourceTemplates = !isProduction && Files.isDirectory(sourceDirectory);
+
+        if (!useSourceTemplates) {
             this.templateEngine = TemplateEngine.create(
                 new ResourceCodeResolver("jte"),
                 ContentType.Html
             );
-            System.out.println("[INFO] JTE: Nutze ResourceCodeResolver (Production)");
+            System.out.println("[INFO] JTE: Nutze ResourceCodeResolver (Classpath)");
         } else {
             this.templateEngine = TemplateEngine.create(
-                new DirectoryCodeResolver(Path.of("src/main/jte")),
+                new DirectoryCodeResolver(sourceDirectory),
                 ContentType.Html
             );
             System.out.println("[INFO] JTE: Nutze DirectoryCodeResolver (Development)");
