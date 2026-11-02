@@ -9,20 +9,20 @@ import gg.jte.resolve.DirectoryCodeResolver;
 import gg.jte.resolve.ResourceCodeResolver;
 
 public class TemplateRenderer {
-    private TemplateEngine htmlTemplateEngine;
+    private final TemplateEngine templateEngine;
 
     public TemplateRenderer() {
         boolean isProduction = "production".equalsIgnoreCase(System.getenv("APP_ENV"));
 
         if (isProduction) {
-            this.htmlTemplateEngine = TemplateEngine.create(
-                new ResourceCodeResolver("jte/web"), 
+            this.templateEngine = TemplateEngine.create(
+                new ResourceCodeResolver("jte"),
                 ContentType.Html
             );
             System.out.println("[INFO] JTE: Nutze ResourceCodeResolver (Production)");
         } else {
-            this.htmlTemplateEngine = TemplateEngine.create(
-                new DirectoryCodeResolver(Path.of("src/main/jte/web")),
+            this.templateEngine = TemplateEngine.create(
+                new DirectoryCodeResolver(Path.of("src/main/jte")),
                 ContentType.Html
             );
             System.out.println("[INFO] JTE: Nutze DirectoryCodeResolver (Development)");
@@ -30,15 +30,21 @@ public class TemplateRenderer {
     }
     private <T>  String renderToString(T content, String template) {
         StringOutput res = new StringOutput();
-        htmlTemplateEngine.render(template, content, res);
+        templateEngine.render(template, content, res);
         return res.toString();
     }
     public String renderAppToString(UIState state, Boolean partial) {
-        if (partial) { return renderToString(state, "app.jte"); }
-        return renderToString(state, "mainPage.jte");
+        return renderAppToString(state, partial, ClientRepresentation.WEB);
     }
     public String renderToDoToString(ToDo todo, Boolean editing) {
-        if (editing) { return renderToString(todo, "editingForm.jte"); }
-        return renderToString(todo, "toDo.jte");
+        return renderToDoToString(todo, editing, ClientRepresentation.WEB);
+    }
+    public String renderAppToString(UIState state, boolean partial, ClientRepresentation representation) {
+        String folder = representation == ClientRepresentation.HYPERVIEW ? "app/" : "web/";
+        return renderToString(state, folder + (partial ? "app.jte" : "mainPage.jte"));
+    }
+    public String renderToDoToString(ToDo todo, boolean editing, ClientRepresentation representation) {
+        String folder = representation == ClientRepresentation.HYPERVIEW ? "app/" : "web/";
+        return renderToString(todo, folder + (editing ? "editingForm.jte" : "toDo.jte"));
     }
 }

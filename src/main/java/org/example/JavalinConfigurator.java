@@ -13,6 +13,7 @@ public class JavalinConfigurator {
         config.routes.post("/todos/clearCompletedToDos", controller::clearCompletedToDos);
         config.routes.post("/todos/setFilter/{filter}", controller::setFilter);
         config.routes.get("/todos/{id}/edit", controller::showEditForm);
+        config.routes.get("/todos/{id}", controller::showToDo);
         config.routes.post("/todos/{id}/edit", controller::updateTextOfTodo);
     }
 }

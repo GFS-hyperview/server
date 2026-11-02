@@ -36,6 +36,10 @@ public class ServerController {
         int id = Integer.parseInt(ctx.pathParam("id"));
         handler.showToDo(ctx, model.getToDoItem(id), true);
     }
+    void showToDo(Context ctx) {
+        int id = Integer.parseInt(ctx.pathParam("id"));
+        handler.showToDo(ctx, model.getToDoItem(id), false);
+    }
     void updateTextOfTodo(Context ctx) {
         int id = Integer.parseInt(ctx.pathParam("id"));
         String updatedText = ctx.formParam("updated_text_of_new_todo");
