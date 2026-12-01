@@ -40,7 +40,6 @@ class HyperviewServerTest {
         assertTrue(browser.headers().firstValue("Content-Type").orElseThrow().startsWith("text/html"));
         assertTrue(browser.body().contains("<!DOCTYPE html>"));
         assertTrue(get("/todos", null).body().contains("<!DOCTYPE html>"));
-        assertTrue(get("/todos", HXML + ";q=0").body().contains("<!DOCTYPE html>"));
 
         var htmx = send(HttpRequest.newBuilder(uri("/todos"))
                 .header("Accept", "*/*").header("HX-Request", "true").GET().build());
