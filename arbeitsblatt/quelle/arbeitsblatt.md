@@ -35,7 +35,6 @@ Folgendes ist im Projekt bereits vorbereitet:
 
 - Im Ordner `src/main/jte/app` liegen die Vorlagen für Hyperview. Die Vorlagen für den Browser liegen wie bisher in `src/main/jte/web`.
 - Die Klasse `TemplateRenderer` kann Vorlagen aus beiden Ordnern laden.
-- In `src/test/java` liegen Tests, mit denen du am Ende dein Ergebnis überprüfst.
 
 Die Stellen, an denen du arbeitest, sind im Code mit `TODO` und der Nummer der Aufgabe markiert.
 
@@ -374,19 +373,6 @@ Redirected
 ```
 
 # Ergebnis überprüfen
-
-## Aufgabe: Tests ausführen
-
-Führe die Tests im Ordner `src/test/java` aus, entweder in der Entwicklungsumgebung oder im Terminal mit dem folgenden Befehl.
-
-```bash
-mvn test
-```
-
-```default
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
-[INFO] BUILD SUCCESS
-```
 
 ## Aufgabe: Im Browser testen
 

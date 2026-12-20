@@ -11,10 +11,11 @@
 
 Das Schülerprojekt entspricht dem Stand von Commit `137b16a`, zurückgesetzt um die
 Teile, die laut Arbeitsblatt selbst geschrieben werden. Vorgegeben sind die
-jte-Vorlagen, `pom.xml`, `Main.java`, die Tests und das Laden der Vorlagen im
+jte-Vorlagen, `pom.xml`, `Main.java` und das Laden der Vorlagen im
 `TemplateRenderer`.
 
-Im Ausgangszustand schlagen alle 6 Tests fehl, mit der Musterlösung laufen alle durch.
+Die Tests in `src/test/java` werden auf dem Arbeitsblatt nicht erwähnt. Im Ausgangszustand
+schlagen alle 6 fehl, mit der Musterlösung laufen alle durch.
 Benötigt wird Java 25.
 
 Abweichung von Commit `137b16a`: In `TemplateRenderer.renderToDoToString` wählt die

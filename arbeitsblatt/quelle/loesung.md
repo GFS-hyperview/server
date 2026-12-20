@@ -231,10 +231,6 @@ config.routes.get("/", ctx -> ctx.redirect("/todos"));
 
 # Ergebnis überprüfen
 
-## Aufgabe: Tests ausführen
-
-Alle sechs Tests laufen ohne Fehler durch. Im Ausgangszustand des Projekts schlagen alle sechs fehl.
-
 ## Aufgabe: Im Browser testen
 
 Die App verhält sich wie vor den Änderungen. Beim Klick auf den Text eines ToDos erscheint das Eingabefeld zum Bearbeiten. Erscheint an dieser Stelle kein Eingabefeld, verwendet `renderToDoToString` für HTML den Ordner `app/` statt `web/`.
