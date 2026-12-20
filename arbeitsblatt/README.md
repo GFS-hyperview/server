@@ -1,0 +1,21 @@
+# Arbeitsblatt: Ein Server für Browser und Handy-App
+
+| Datei / Ordner | Inhalt |
+|:---|:---|
+| `arbeitsblatt.pdf` | Aufgabenblatt für die Schülerinnen und Schüler |
+| `schuelerprojekt/` | Maven-Projekt als Ausgangspunkt (in IntelliJ oder VS Code öffnen) |
+| `schuelerprojekt.zip` | dasselbe Projekt zum Verteilen |
+| `loesung/` | Musterlösung: die vier Java-Dateien, die bearbeitet werden |
+| `quelle/` | Markdown-Quelle des Arbeitsblatts, `build.sh` erzeugt das PDF |
+
+Das Schülerprojekt entspricht dem Stand von Commit `137b16a`, zurückgesetzt um die
+Teile, die laut Arbeitsblatt selbst geschrieben werden. Vorgegeben sind die
+jte-Vorlagen, `pom.xml`, `Main.java`, die Tests und das Laden der Vorlagen im
+`TemplateRenderer`.
+
+Im Ausgangszustand schlagen alle 6 Tests fehl, mit der Musterlösung laufen alle durch.
+Benötigt wird Java 25.
+
+Abweichung von Commit `137b16a`: In `TemplateRenderer.renderToDoToString` wählt die
+Musterlösung für HTML den Ordner `web/`. Im Commit steht dort `app/`, wodurch der
+Browser beim Bearbeiten eines ToDos Hyperview-XML erhält.
