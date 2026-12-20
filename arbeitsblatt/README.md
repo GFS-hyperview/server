@@ -3,6 +3,7 @@
 | Datei / Ordner | Inhalt |
 |:---|:---|
 | `arbeitsblatt.pdf` | Aufgabenblatt für die Schülerinnen und Schüler |
+| `loesung.pdf` | Lösungsblatt mit dem Code zu jeder Aufgabe |
 | `schuelerprojekt/` | Maven-Projekt als Ausgangspunkt (in IntelliJ oder VS Code öffnen) |
 | `schuelerprojekt.zip` | dasselbe Projekt zum Verteilen |
 | `loesung/` | Musterlösung: die vier Java-Dateien, die bearbeitet werden |
