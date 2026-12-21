@@ -8,7 +8,7 @@ mainfont: "Latin Modern Roman"
 sansfont: "Latin Modern Sans"
 monofont: "MonaspaceArgon"
 monofontoptions: ["Path=fonts/", "Extension=.otf", "UprightFont=*-Regular", "BoldFont=*-SemiBold", "ItalicFont=*-Italic", "Scale=0.82"]
-geometry: [left=3.2cm, right=3.2cm, top=3cm, bottom=4.2cm, footskip=1.6cm]
+geometry: [left=3.2cm, right=3.2cm, top=3cm, bottom=3.2cm, footskip=1.4cm]
 colorlinks: true
 ---
 
@@ -42,12 +42,7 @@ private static final String HXML_FRAGMENT = "application/vnd.hyperview_fragment+
 
 ```java
 private String responseType(Context ctx) {
-    String accept = ctx.header("Accept");
-    if (accept == null) {
-        return HTML;
-    }
-    String result = HTML;
-    return result;
+    return HTML;
 }
 ```
 
@@ -238,16 +233,3 @@ Die App verhält sich wie vor den Änderungen. Beim Klick auf den Text eines ToD
 ## Aufgabe: Mit der Handy-App testen
 
 Die App zeigt die ToDo-Liste an. Anlegen, Abhaken, Bearbeiten, Filtern und Löschen funktionieren. *Cancel* ersetzt das Bearbeitungsformular wieder durch das ToDo.
-
-## Aufgabe: Ablauf beschreiben
-
-Die Handy-App schickt eine POST-Anfrage an `/todos/new`. Der Header `Accept` enthält `application/vnd.hyperview_fragment+xml`.
-
-1. Die Route leitet die Anfrage an `ServerController.addToDo` weiter. Die Methode fügt das ToDo zum Modell hinzu und ruft `showApp` des Controllers auf.
-2. Der Controller ruft `ServerView.showApp` mit dem aktuellen `UIState` auf.
-3. `responseType(ctx)` findet im Header `Accept` den Namen des Fragment-Formats. `responseType` hat den Wert `HXML_FRAGMENT`.
-4. Das Format ist nicht `HTML`, also ist `hyperview` gleich `true`. Weil das Format `HXML_FRAGMENT` ist, erhält `partial` den Wert `true`.
-5. `TemplateRenderer.renderAppToString` wählt den Ordner `app/` und wegen `partial` die Vorlage `app/app.jte`.
-6. `setContentTypeAndSend` setzt die Header `Content-Type` und `Vary` und schickt den erzeugten Text als Antwort.
-
-Die Handy-App ersetzt mit der Antwort das Element mit der Kennung `todoapp`.

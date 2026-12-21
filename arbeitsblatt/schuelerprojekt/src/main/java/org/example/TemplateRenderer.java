@@ -48,13 +48,11 @@ public class TemplateRenderer {
         return result.toString();
     }
     public String renderAppToString(UIState state, boolean partial, String responseType) {
-        // TODO Aufgabe 4.1: Ordner ("web/" oder "app/") anhand von responseType wählen
         String template = "web/mainPage.jte";
         if (partial) { template = "web/app.jte"; }
         return renderToString(state, template);
     }
     public String renderToDoToString(ToDo todo, boolean editing, String responseType) {
-        // TODO Aufgabe 4.2: Ordner anhand von responseType wählen, Detailseite für Hyperview-Dokumente
         String template = "web/toDo.jte";
         if (editing) { template = "web/editingForm.jte"; }
         return renderToString(todo, template);
