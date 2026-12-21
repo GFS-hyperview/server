@@ -2,6 +2,8 @@ package org.example;
 
 import io.javalin.http.Context;
 
+import java.nio.charset.StandardCharsets;
+
 public class ServerView {
     private static final String HTML = "text/html";
     private static final String HXML = "application/vnd.hyperview+xml";
@@ -23,9 +25,8 @@ public class ServerView {
         return result;
     }
     private void setContentTypeAndSend(Context ctx, String responseType, String string) {
-        ctx.contentType(responseType + "; charset=utf-8");
-        ctx.header("Vary", "Accept, HX-Request");
-        ctx.result(string);
+        ctx.contentType(responseType);
+        ctx.result(string.getBytes(StandardCharsets.UTF_8));
     }
     void showApp(Context ctx, UIState state) {
         String responseType = responseType(ctx);

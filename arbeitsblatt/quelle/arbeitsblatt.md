@@ -102,7 +102,7 @@ Wandle den Wert des Headers in Kleinbuchstaben um, bevor du ihn untersuchst.
 
 ## Aufgabe: Methode `setContentTypeAndSend` erweitern
 
-Ergänze die Methode `setContentTypeAndSend` um den Parameter `String responseType` an zweiter Stelle. Sie setzt den Header `Content-Type` auf diesen Wert, gefolgt von `"; charset=utf-8"`.
+Ergänze die Methode `setContentTypeAndSend` um den Parameter `String responseType` an zweiter Stelle. Sie setzt den Header `Content-Type` auf diesen Wert.
 
 Bestimme in den Methoden `showApp` und `showToDo` das Format mit `responseType` und übergib es.
 
@@ -113,7 +113,7 @@ curl -i -H "Accept: application/vnd.hyperview+xml" http://localhost:5050/todos
 ```default
 HTTP/1.1 200 OK
 Date: Sun, 20 Dec 2026 20:21:35 GMT
-Content-Type: application/vnd.hyperview+xml; charset=utf-8
+Content-Type: application/vnd.hyperview+xml
 Content-Length: 1392
 
 <!DOCTYPE html>
@@ -130,31 +130,10 @@ curl -i http://localhost:5050/todos
 ```default
 HTTP/1.1 200 OK
 Date: Sun, 20 Dec 2026 20:21:36 GMT
-Content-Type: text/html;charset=utf-8
+Content-Type: text/html
 Content-Length: 1392
 ...
 ```
-
-## Aufgabe: Header `Vary` setzen
-
-Die Antwort hängt jetzt von Headern der Anfrage ab. Der Header `Vary` teilt das Zwischenspeichern (Caches) mit.
-
-Setze in der Methode `setContentTypeAndSend` den Header `Vary` auf `Accept, HX-Request`.
-
-```bash
-curl -i http://localhost:5050/todos
-```
-
-```default
-HTTP/1.1 200 OK
-Date: Sun, 20 Dec 2026 20:21:36 GMT
-Content-Type: text/html;charset=utf-8
-Vary: Accept, HX-Request
-Content-Length: 1392
-...
-```
-
-\hinweis{} Nutze die Methode `ctx.header(String name, String value)`.
 
 # Die Klasse `TemplateRenderer`: Vorlage auswählen
 
@@ -193,8 +172,7 @@ curl -i -H "Accept: application/vnd.hyperview+xml" http://localhost:5050/todos
 ```default
 HTTP/1.1 200 OK
 Date: Sun, 20 Dec 2026 20:21:35 GMT
-Content-Type: application/vnd.hyperview+xml; charset=utf-8
-Vary: Accept, HX-Request
+Content-Type: application/vnd.hyperview+xml
 Content-Length: 2552
 
 <doc xmlns="https://hyperview.org/hyperview">
@@ -225,8 +203,7 @@ curl -i -H "Accept: application/vnd.hyperview_fragment+xml" -d "text_of_new_todo
 ```default
 HTTP/1.1 200 OK
 Date: Sun, 20 Dec 2026 20:21:36 GMT
-Content-Type: application/vnd.hyperview_fragment+xml; charset=utf-8
-Vary: Accept, HX-Request
+Content-Type: application/vnd.hyperview_fragment+xml
 Content-Length: 1878
 
 <view xmlns="https://hyperview.org/hyperview" id="todoapp">
@@ -257,8 +234,7 @@ curl -i -H "Accept: application/vnd.hyperview_fragment+xml" http://localhost:505
 ```default
 HTTP/1.1 200 OK
 Date: Sun, 20 Dec 2026 20:21:36 GMT
-Content-Type: application/vnd.hyperview_fragment+xml; charset=utf-8
-Vary: Accept, HX-Request
+Content-Type: application/vnd.hyperview_fragment+xml
 Content-Length: 439
 
 <view xmlns="https://hyperview.org/hyperview" id="todo1" style="Row">

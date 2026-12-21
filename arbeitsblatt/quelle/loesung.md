@@ -113,8 +113,8 @@ Die Umwandlung muss nach der Prüfung auf `null` stehen, sonst löst eine Anfrag
 
 ```java
 private void setContentTypeAndSend(Context ctx, String responseType, String string) {
-    ctx.contentType(responseType + "; charset=utf-8");
-    ctx.result(string);
+    ctx.contentType(responseType);
+    ctx.result(string.getBytes(StandardCharsets.UTF_8));
 }
 void showApp(Context ctx, UIState state) {
     String responseType = responseType(ctx);
@@ -125,16 +125,6 @@ void showApp(Context ctx, UIState state) {
 void showToDo(Context ctx, ToDo todo, Boolean editing) {
     String responseType = responseType(ctx);
     setContentTypeAndSend(ctx, responseType, renderer.renderToDoToString(todo, editing));
-}
-```
-
-## Aufgabe: Header `Vary` setzen
-
-```java
-private void setContentTypeAndSend(Context ctx, String responseType, String string) {
-    ctx.contentType(responseType + "; charset=utf-8");
-    ctx.header("Vary", "Accept, HX-Request");
-    ctx.result(string);
 }
 ```
 

@@ -45,7 +45,6 @@ class HyperviewServerTest {
                 .header("Accept", "*/*").header("HX-Request", "true").GET().build());
         assertFalse(htmx.body().contains("<!DOCTYPE html>"));
         assertTrue(htmx.body().contains("class=\"header\""));
-        assertEquals("Accept, HX-Request", htmx.headers().firstValue("Vary").orElseThrow());
     }
 
     @Test
@@ -145,7 +144,6 @@ class HyperviewServerTest {
         assertEquals(200, response.statusCode(), response.body());
         assertTrue(response.headers().firstValue("Content-Type").orElseThrow()
                 .startsWith(root.equals("doc") ? HXML : FRAGMENT));
-        assertEquals("Accept, HX-Request", response.headers().firstValue("Vary").orElseThrow());
         var factory = DocumentBuilderFactory.newInstance();
         factory.setNamespaceAware(true);
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
